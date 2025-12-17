@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillSwap - Yeteneklerini Paylaş, Yeni Beceriler Öğren</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            padding: 15px 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .logo svg {
+            width: 30px;
+            height: 30px;
+            fill: white;
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #667eea;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .btn-signup {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white !important;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 700;
+        }
+
+        .btn-signup::after {
+            display: none;
+        }
+
+        .btn-signup:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+            color: white !important;
+        }
+
+        /* Page Container */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Home Page */
+        .hero {
+            padding: 120px 0 100px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="white" opacity="0.1"/></svg>');
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            from { transform: translateY(0); }
+            to { transform: translateY(-100px); }
+        }
+
+        .hero-content {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 24px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+
+        .cta-button {
+            padding: 18px 45px;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 18px;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .cta-button.secondary:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        /* Features Section */
+        .features {
+            background: white;
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 48px;
+            margin-bottom: 70px;
+            color: #333;
+            font-weight: 800;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-card {
+            padding: 45px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 20px;
+            transition: all 0.4s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .feature-card:hover::before {
+            opacity: 0.1;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 52px;
+            margin-bottom: 25px;
+            display: block;
+        }
+
+        .feature-card h3 {
+            font-size: 26px;
+            margin-bottom: 15px;
+            color: #667eea;
+            font-weight: 700;
+        }
+
+        .feature-card p {
+            color: #555;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .step {
+            text-align: center;
+            padding: 40px 30px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+        }
+
+        .step:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .step-number {
+            width: 70px;
+            height: 70px;
+            background: white;
+            color: #667eea;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: bold;
+            margin: 0 auto 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .step h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .step p {
+            opacity: 0.95;
+            line-height: 1.7;
+        }
+
+        /* Examples */
+        .examples {
+            padding: 100px 0;
+            background: #f8f9fa;
+        }
+
+        .example-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+        }
+
+        .example-card {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .example-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .example-card h4 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #333;
+            font-weight: 700;
+        }
+
+        .swap-icon {
+            font-size: 28px;
+            margin: 20px 0;
+            display: block;
+            text-align: center;
+            color: #667eea;
+        }
+
+        /* Explore Page */
+        .explore-section {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .search-bar {
+            max-width: 600px;
+            margin: 0 auto 60px;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 20px 25px;
+            font-size: 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 50px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .search-bar input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .category-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px;
+            border-radius: 20px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .category-icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        .category-card h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .category-card p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        /* About Page */
+        .about-section {
+            padding: 100px 0;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-content h2 {
+            font-size: 48px;
+            margin-bottom: 30px;
+            color: #667eea;
+            font-weight: 800;
+        }
+
+        .about-content p {
+            font-size: 20px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            color: #555;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-top: 80px;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            color: white;
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 18px;
+            opacity: 0.95;
+        }
+
+        /* Contact Page */
+        .contact-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .contact-container h2 {
+            text-align: center;
+            color: #667eea;
+            font-size: 42px;
+            margin-bottom: 40px;
+            font-weight: 800;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: #333;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: #2d3748;
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            line-height: 2;
+            transition: all 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #667eea;
+            transform: translateY(-3px);
+            padding-left: 0;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="#" class="logo-container" onclick="showPage('home'); return false;">
+                <div class="logo">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M7 10l5 5 5-5z"/>
+                        <circle cx="12" cy="6" r="2"/>
+                        <circle cx="6" cy="18" r="2"/>
+                        <circle cx="18" cy="18" r="2"/>
+                        <path d="M12 8v4M8 16l4-4M16 16l-4-4"/>
+                    </svg>
+                </div>
+                <span class="logo-text">SkillSwap</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showPage('home'); return false;">Ana Sayfa</a></li>
+                <li><a href="#" onclick="showPage('explore'); return false;">Keşfet</a></li>
+                <li><a href="#" onclick="showPage('about'); return false;">Hakkımızda</a></li>
+                <li><a href="#" onclick="showPage('contact'); return false;">İletişim</a></li>
+                <li><a href="#" class="btn-signup" onclick="alert('Kayıt formu yakında aktif olacak! 🚀'); return false;">Kayıt Ol</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page active">
+        <section class="hero">
+            <div class="container hero-content">
+                <h1>Yeteneklerini Paylaş,<br>Yeni Beceriler Öğren</h1>
+                <p>Para harcamadan, gençlerle takas ederek kendini geliştir!</p>
+                <div class="hero-buttons">
+                    <a href="#" class="cta-button" onclick="alert('Kayıt formu yakında aktif olacak! 🚀'); return false;">Hemen Başla</a>
+                    <a href="#" class="cta-button secondary" onclick="showPage('explore'); return false;">Yetenekleri Keşfet</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="container">
+                <h2 class="section-title">Neden SkillSwap?</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <span class="feature-icon">💰</span>
+                        <h3>Tamamen Ücretsiz</h3>
+                        <p>Hiçbir ödeme yapmadan yeni beceriler öğren. Tek ihtiyacın olan kendi yeteneklerin!</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">🤝</span>
+                        <h3>Akran Öğrenimi</h3>
+                        <p>Yaşıtlarınla öğren, rahat ve samimi bir ortamda gelişim göster.</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">🌍</span>
+                        <h3>Geniş Beceri Yelpazesi</h3>
+                        <p>Yazılımdan müziğe, tasarımdan dillere kadar yüzlerce farklı yetenek.</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">⚡</span>
+                        <h3>Esnek Öğrenme</h3>
+                        <p>Kendi programını kendin belirle, istediğin zaman istediğin yerden öğren.</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">🎯</span>
+                        <h3>Hedef Odaklı</h3>
+                        <p>Tam olarak öğrenmek istediğin becerilere odaklan, gereksiz içerikle zaman kaybetme.</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">🌟</span>
+                        <h3>Topluluk Desteği</h3>
+                        <p>Binlerce gençle tanış, networking yap ve birlikte büyü.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="how-it-works">
+            <div class="container">
+                <h2 class="section-title">Nasıl Çalışır?</h2>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3>Profilini Oluştur</h3>
+                        <p>Sahip olduğun yetenekleri ve öğrenmek istediğin becerileri belirt</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3>Eşleşmeleri Gör</h3>
+                        <p>Sistemimiz sana uygun takas partnerleri önerir</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3>Anlaş & Başla</h3>
+                        <p>Partner'inle iletişime geç, takas detaylarını ayarla</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <h3>Öğren & Öğret</h3>
+                        <p>Karşılıklı olarak birbirinize yeni beceriler kazandırın</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="examples">
+            <div class="container">
+                <h2 class="section-title">Popüler Takas Örnekleri</h2>
+                <div class="example-grid">
+                    <div class="example-card">
+                        <h4>🎸 Gitar Dersleri</h4>
+                        <span class="swap-icon">⇄</span>
+                        <h4>💻 Python Öğretimi</h4>
+                    </div>
+                    <div class="example-card">
+                        <h4>🇬🇧 İngilizce Konuşma</h4>
+                        <span class="swap-icon">⇄</span>
+                        <h4>🎨 Grafik Tasarım</h4>
+                    </div>
+                    <div class="example-card">
+                        <h4>📸 Fotoğrafçılık</h4>
+                        <span class="swap-icon">⇄</span>
+                        <h4>✍️ İçerik Yazarlığı</h4>
+                    </div>
+                    <div class="example-card">
+                        <h4>🎹 Piyano Dersleri</h4>
+                        <span class="swap-icon">⇄</span>
+                        <h4>📊 Excel & Data</h4>
+                    </div>
+                    <div class="example-card">
+                        <h4>🎬 Video Edit</h4>
+                        <span class="swap-icon">⇄</span>
+                        <h4>🗣️ Diksiyon</h4>
+                    </div>
+                    <div class="example-card">
+                        <h4>🏋️ Fitness Koçluğu</h4>
+                        <span class="swap-icon">⇄</span>
+                        <h4>🌐 Web Tasarım</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- EXPLORE PAGE -->
+    <div id="explore" class="page">
+        <section class="explore-section">
+            <div class="container">
+                <h2 class="section-title">Yetenekleri Keşfet</h2>
+                <div class="search-bar">
+                    <input type="text" placeholder="🔍 Hangi beceriyi öğrenmek istiyorsun?">
+                </div>
+                <div class="categories">
+                    <div class="category-card">
+                        <div class="category-icon">💻</div>
+                        <h3>Yazılım & Teknoloji</h3>
+                        <p>Python, JavaScript, Web Tasarım, Mobil Uygulama ve daha fazlası</p>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon">🎨</div>
+                        <h3>Tasarım & Sanat</h3>
+                        <p>Grafik Tasarım, UI/UX, İllüstrasyon, Fotoğrafçılık</p>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon">🎵</div>
+                        <h3>Müzik</h3>
+                        <p>Gitar, Piyano, Ses Prodüksiyonu, Şarkı Söyleme</p>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon">🌍</div>
+                        <h3>Diller</h3>
+                        <p>İngilizce, Almanca, İspanyolca, Fransızca ve daha fazlası</p>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon">📊</div>
+                        <h3>İş & Pazarlama</h3>
+                        <p>Sosyal Medya, Dijital Pazarlama, Excel, Sunum Becerileri</p>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon">🎬</div>
+                        <h3>Video & İçerik</h3>
+                        <p>Video Editing, YouTube, Content Creation, Podcast</p>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon">🏋️</div>
+                        <h3>Spor & Sağlık</h3>
+                        <p>Fitness, Yoga, Beslenme, Meditasyon</p>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon">✍️</div>
+                        <h3>Yazarlık</h3>
+                        <p>Blog Yazarlığı, Copywriting, Hikaye Yazımı, SEO</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div id="about" class="page">
+        <section class="about-section">
+            <div class="container">
+                <div class="about-content">
+                    <h2>SkillSwap Hakkında</h2>
+                    <p>SkillSwap, gençlerin para harcamadan birbirlerinden yeni beceriler öğrenmesini sağlayan yenilikçi bir yetenek takası platformudur.</p>
+                    <p>Misyonumuz, öğrenmeyi demokratikleştirmek ve her gencin kişisel gelişimine erişilebilir bir çözüm sunmaktır. Pahalı kurslar ve eğitimler yerine, akran öğrenimi (peer-to-peer learning) ile gençlerin potansiyellerini ortaya çıkarmalarına yardımcı oluyoruz.</p>
+                    <p>Birlikte daha güçlüyüz. Herkesin öğretebileceği bir şey var, herkesin öğrenebileceği bir şey var.</p>
+                </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contact" class="page">
+        <section class="contact-section">
+            <div class="container">
+                <div class="contact-container">
+                    <h2>Bize Ulaşın</h2>
+                    <form onsubmit="handleSubmit(event)">
+                        <div class="form-group">
+                            <label for="name">Adınız</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">E-posta</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Konu</label>
+                            <input type="text" id="subject" name="subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Mesajınız</label>
+                            <textarea id="message" name="message" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Gönder</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>SkillSwap</h3>
+                    <p>Gençlerin para harcamadan birbirlerinden yeni beceriler öğrenmesini sağlayan yetenek takası platformu.</p>
+                    <div class="social-links">
+                        <a href="#" title="Instagram">📷</a>
+                        <a href="#" title="Twitter">🐦</a>
+                        <a href="#" title="LinkedIn">💼</a>
+                        <a href="#" title="YouTube">📺</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Hızlı Linkler</h3>
+                    <div class="footer-links">
+                        <a href="#" onclick="showPage('home'); return false;">Ana Sayfa</a>
+                        <a href="#" onclick="showPage('explore'); return false;">Yetenekleri Keşfet</a>
+                        <a href="#" onclick="showPage('about'); return false;">Hakkımızda</a>
+                        <a href="#" onclick="showPage('contact'); return false;">İletişim</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Destek</h3>
+                    <div class="footer-links">
+                        <a href="#">Sıkça Sorulan Sorular</a>
+                        <a href="#">Kullanım Koşulları</a>
+                        <a href="#">Gizlilik Politikası</a>
+                        <a href="#">Yardım Merkezi</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>İletişim</h3>
+                    <p>📧 info@skillswap.com</p>
+                    <p>📱 +90 551 181 92 46</p>
+                    <p>📍 Rize, Türkiye</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 SkillSwap. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showPage(pageName) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById(pageName).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function handleSubmit(e) {
+            e.preventDefault();
+            alert('Mesajınız alındı! En kısa sürede size dönüş yapacağız. 📧');
+            e.target.reset();
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href === '#' || href.startsWith('#/')) return;
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card, .step, .example-card, .category-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
